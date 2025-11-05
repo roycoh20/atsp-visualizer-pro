@@ -1,0 +1,16 @@
+
+:root { --bg:#0b1020; --card:#0f172a; --muted:#94a3b8; --ink:#e5e7eb; --accent:#60a5fa; --accent2:#a78bfa; }
+body { background:var(--bg); color:var(--ink); }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.panel { background: var(--card); border: 1px solid #1e293b; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.title { font-size: 22px; font-weight: 650; margin: 0 0 8px 0; }
+.subtitle { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.row { display:flex; gap:12px; align-items:center; flex-wrap: wrap; }
+button { border: 1px solid #334155; border-radius: 10px; padding: 8px 12px; background: #111827; color:var(--ink); cursor: pointer; }
+button.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border-color: transparent; }
+input, select { background:#0b1220; color:var(--ink); border:1px solid #334155; border-radius:8px; padding:6px 8px; }
+.stat { padding: 6px 10px; border: 1px solid #1e293b; border-radius: 10px; background:#0b1220; font-size:13px; }
+.legend { display:flex; gap:10px; align-items:center; font-size:12px; color:var(--muted); }
+.legend .dot { width:10px; height:10px; border-radius:999px; background:white; display:inline-block; }
+.canvas { width:100%; height:650px; background:linear-gradient(180deg, #0b1020, #0b1226); border:1px solid #1e293b; border-radius:16px; overflow:hidden; position:relative; }
+.mapAttribution { position:absolute; right:12px; bottom:8px; color:#94a3b8; font-size:10px; }
