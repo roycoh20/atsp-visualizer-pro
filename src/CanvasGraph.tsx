@@ -8,11 +8,65 @@ type Props = {
   width?: number
   height?: number
   onClick?: (x:number, y:number)=>void
+  onNodeMove?: (id: number, x: number, y: number) => void
   mapPaths?: string[]
 }
 
-export default function CanvasGraph({ nodes, tour, width=1100, height=650, onClick, mapPaths }: Props) {
-  const ref = useRef<HTMLCanvasElement | null>(null)
+export default function CanvasGraph({
+  nodes, tour, width = 1100, height = 650, onClick, onNodeMove, mapPaths
+}: Props) {  const ref = useRef<HTMLCanvasElement | null>(null)
+  const dragging = useRef<{id:number, dx:number, dy:number} | null>(null)
+
+  function getMouse(e: MouseEvent) {
+    const c = ref.current!
+    const r = c.getBoundingClientRect()
+    const x = (e.clientX - r.left) * (c.width / r.width)
+    const y = (e.clientY - r.top)  * (c.height / r.height)
+    return { x, y }
+  }
+
+  function pickNode(x:number, y:number) {
+    const R = 8
+    let best = -1, bestD = Infinity
+    for (const p of nodes) {
+      const d = Math.hypot(p.x - x, p.y - y)
+      if (d < R && d < bestD) { bestD = d; best = p.id }
+    }
+    return best
+  }
+
+  useEffect(() => {
+    const c = ref.current
+    if (!c) return
+
+    const onDown = (e: MouseEvent) => {
+      const {x,y} = getMouse(e)
+      const id = pickNode(x,y)
+      if (id >= 0) {
+        const p = nodes.find(n=>n.id===id)!
+        dragging.current = { id, dx: x - p.x, dy: y - p.y }
+      } else if (onClick) {
+        onClick(x, y)
+      }
+    }
+
+    const onMove = (e: MouseEvent) => {
+      if (!dragging.current || !onNodeMove) return
+      const {x,y} = getMouse(e)
+      onNodeMove(dragging.current.id, x - dragging.current.dx, y - dragging.current.dy)
+    }
+
+    const onUp = () => { dragging.current = null }
+
+    c.addEventListener('mousedown', onDown)
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+    return () => {
+      c.removeEventListener('mousedown', onDown)
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+    }
+  }, [nodes, onClick, onNodeMove])
 
   useEffect(()=>{
     const c = ref.current!
